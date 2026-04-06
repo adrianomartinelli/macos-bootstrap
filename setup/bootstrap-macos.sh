@@ -7,12 +7,14 @@ if [[ "${TRACE:-0}" == "1" ]]; then
 fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-BREWFILE_PATH="${BREWFILE_PATH:-$SCRIPT_DIR/Brewfile}"
+CORE_BREWFILE_PATH="${CORE_BREWFILE_PATH:-$SCRIPT_DIR/Brewfile.core}"
+ADDONS_BREWFILE_PATH="${ADDONS_BREWFILE_PATH:-$SCRIPT_DIR/Brewfile.addons}"
 PROJECTS_DIR="${PROJECTS_DIR:-$HOME/projects}"
 LOOKBACK_MONTHS="${LOOKBACK_MONTHS:-6}"
 CUTOFF_DATE="${CUTOFF_DATE:-}"
 DRY_RUN="${DRY_RUN:-0}"
 SKIP_BREW_BUNDLE="${SKIP_BREW_BUNDLE:-0}"
+INSTALL_ADDONS="${INSTALL_ADDONS:-0}"
 
 readonly REPO_SPECS=(
   "DELi|https://github.com/Popov-Lab-UNC/DELi.git"
@@ -79,9 +81,14 @@ ensure_dependencies() {
   fi
 }
 
-ensure_brewfile() {
-  if [[ ! -f "$BREWFILE_PATH" ]]; then
-    echo "Missing Brewfile at $BREWFILE_PATH" >&2
+ensure_brewfiles() {
+  if [[ ! -f "$CORE_BREWFILE_PATH" ]]; then
+    echo "Missing core Brewfile at $CORE_BREWFILE_PATH" >&2
+    exit 1
+  fi
+
+  if [[ "$INSTALL_ADDONS" == "1" && ! -f "$ADDONS_BREWFILE_PATH" ]]; then
+    echo "Missing add-ons Brewfile at $ADDONS_BREWFILE_PATH" >&2
     exit 1
   fi
 }
@@ -99,18 +106,31 @@ calculate_cutoff_date() {
 }
 
 run_brew_bundle() {
+  local brewfile_path="$1"
+  local label="$2"
+
   if [[ "$SKIP_BREW_BUNDLE" == "1" ]]; then
-    echo "Skipping Homebrew bundle because SKIP_BREW_BUNDLE=1."
+    echo "Skipping Homebrew bundle for $label because SKIP_BREW_BUNDLE=1."
     return
   fi
 
-  echo "Applying Homebrew bundle from $BREWFILE_PATH..."
+  echo "Applying $label Homebrew bundle from $brewfile_path..."
   if [[ "$DRY_RUN" == "1" ]]; then
-    brew bundle check --file="$BREWFILE_PATH" || true
+    brew bundle check --file="$brewfile_path" || true
     return
   fi
 
-  brew bundle --file="$BREWFILE_PATH"
+  brew bundle --file="$brewfile_path"
+}
+
+run_selected_brew_bundles() {
+  run_brew_bundle "$CORE_BREWFILE_PATH" "core"
+
+  if [[ "$INSTALL_ADDONS" == "1" ]]; then
+    run_brew_bundle "$ADDONS_BREWFILE_PATH" "add-ons"
+  else
+    echo "Skipping add-ons bundle. Set INSTALL_ADDONS=1 to include optional tools."
+  fi
 }
 
 ensure_projects_dir() {
@@ -235,16 +255,20 @@ main() {
   ensure_homebrew
   brew_shellenv
   ensure_dependencies
-  ensure_brewfile
+  ensure_brewfiles
   calculate_cutoff_date
 
-  run_brew_bundle
+  run_selected_brew_bundles
   ensure_projects_dir
   clone_active_projects
 
   echo
   echo "Done."
   echo "Manual-install app inventory: $SCRIPT_DIR/manual-apps.md"
+  echo "Core Brewfile: $CORE_BREWFILE_PATH"
+  if [[ "$INSTALL_ADDONS" == "1" ]]; then
+    echo "Add-ons Brewfile: $ADDONS_BREWFILE_PATH"
+  fi
   if [[ "$DRY_RUN" == "1" ]]; then
     echo "Dry run mode was enabled, so no clones were created."
   fi

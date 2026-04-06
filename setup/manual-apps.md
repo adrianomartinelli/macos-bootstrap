@@ -2,46 +2,50 @@
 
 This file was derived from the current contents of `/Applications` and `~/Applications`.
 
-## Covered by Homebrew in `setup/Brewfile`
+## Included in the core Homebrew profile
 
-These apps are included directly in the brew-based bootstrap because they have a confident cask match:
+These apps are included directly in `setup/Brewfile.core` because they are both Homebrew-installable and part of the default new-machine baseline:
 
-- `AlDente.app` -> `aldente`
-- `AltTab.app` -> `alt-tab`
-- `Anki.app` -> `anki`
 - `Bitwarden.app` -> `bitwarden`
 - `ChatGPT.app` -> `chatgpt`
 - `Claude.app` -> `claude`
 - `Codex.app` -> `codex-app`
-- `Discord.app` -> `discord`
-- `Docker.app` -> `docker-desktop`
 - `Google Chrome.app` -> `google-chrome`
 - `iTerm.app` -> `iterm2`
-- `JetBrains Gateway.app` -> `jetbrains-gateway`
 - `JetBrains Toolbox.app` -> `jetbrains-toolbox`
+- `Microsoft Teams.app` -> `microsoft-teams`
+- `PyCharm Professional Edition.app` -> `pycharm`
+- `Rectangle.app` -> `rectangle`
+- `Slack.app` -> `slack`
+- `Spotify.app` -> `spotify`
+- `WhatsApp.app` -> `whatsapp`
+- `zoom.us.app` -> `zoom`
+- `Zotero.app` -> `zotero`
+
+## Available through Homebrew, but kept in add-ons
+
+These apps have a confident Homebrew match but are intentionally excluded from the default setup to keep a new machine lean:
+
+- `AlDente.app` -> `aldente`
+- `AltTab.app` -> `alt-tab`
+- `Anki.app` -> `anki`
+- `Discord.app` -> `discord`
+- `Docker.app` -> `docker-desktop`
+- `JetBrains Gateway.app` -> `jetbrains-gateway`
 - `LastPass.app` -> `lastpass`
 - `LM Studio.app` -> `lm-studio`
 - `Microsoft Excel.app` -> `microsoft-excel`
 - `Microsoft PowerPoint.app` -> `microsoft-powerpoint`
-- `Microsoft Teams.app` -> `microsoft-teams`
 - `Microsoft Word.app` -> `microsoft-word`
 - `Notion.app` -> `notion`
 - `Ollama.app` -> `ollama-app`
 - `OneDrive.app` -> `onedrive`
 - `Postman.app` -> `postman`
-- `PyCharm Professional Edition.app` -> `pycharm`
 - `RStudio.app` -> `rstudio`
-- `Rectangle.app` -> `rectangle`
-- `Slack.app` -> `slack`
-- `Spotify.app` -> `spotify`
 - `Steam.app` -> `steam`
 - `Twingate.app` -> `twingate`
 - `VLC.app` -> `vlc`
-- `Webex.app` -> `webex`
-- `WhatsApp.app` -> `whatsapp`
 - `Windows App.app` -> `windows-app`
-- `zoom.us.app` -> `zoom`
-- `Zotero.app` -> `zotero`
 
 ## Not restored through Homebrew
 
@@ -71,4 +75,4 @@ These apps were left out of the brew bootstrap because the match was ambiguous, 
 These may be worth deciding on separately because they are personal, commercial, or not obviously part of the core workstation bootstrap:
 
 - `Claude Code URL Handler.app`
-- `microsoft-remote-desktop` is still in `setup/Brewfile` because it is installed via Homebrew today, even though the visible app on this Mac is now `Windows App.app`
+- `microsoft-remote-desktop` is available in `setup/Brewfile.addons`, even though the visible app on this Mac is now `Windows App.app`
