@@ -1,50 +1,42 @@
 # macos-bootstrap
 
-Personal macOS bootstrap centered on Homebrew.
+Minimal personal macOS bootstrap centered on Homebrew.
 
 ## What it does
 
-- installs brew-managed CLI tools and desktop applications from split Homebrew manifests
-- recreates `~/projects`
-- clones GitHub repositories that have had remote activity in the last 6 months
-- documents applications that still need manual installation in `setup/manual-apps.md`
+- installs a small set of command-line tools and desktop applications
+- installs Pixi for project-specific language and package environments
+- provides a helper for Git identity and a machine-specific SSH key
+- documents applications intentionally deferred or installed manually
+
+It does not clone repositories or install optional development stacks.
 
 ## Files
 
-- `setup/bootstrap-macos.sh`: main bootstrap entrypoint
-- `setup/Brewfile.core`: lean baseline for a new machine
-- `setup/Brewfile.addons`: optional tools and apps
-- `setup/manual-apps.md`: apps not reliably restored through Homebrew
-
-## Install profiles
-
-- `core` is the default and contains the tools you are very likely to need on a fresh machine.
-- `add-ons` contains optional tools, heavier dev apps, fonts, and niche utilities.
+- `setup/bootstrap-macos.sh`: main bootstrap entry point
+- `setup/Brewfile`: minimal Homebrew manifest
+- `setup/configure-git-ssh.sh`: Git identity and SSH-key helper
+- `setup/manual-apps.md`: manual and deferred applications
 
 ## Usage
 
-Preview project selection without installing or cloning:
+Check which Brewfile entries are not yet installed:
 
 ```bash
-DRY_RUN=1 SKIP_BREW_BUNDLE=1 ./setup/bootstrap-macos.sh
+DRY_RUN=1 ./setup/bootstrap-macos.sh
 ```
 
-Run the default core bootstrap:
+Run the bootstrap:
 
 ```bash
 ./setup/bootstrap-macos.sh
 ```
 
-Run core plus add-ons:
+Configure Git and create a machine-specific Ed25519 SSH key:
 
 ```bash
-INSTALL_ADDONS=1 ./setup/bootstrap-macos.sh
+./setup/configure-git-ssh.sh "Full Name" "email@example.com"
 ```
 
-For private repositories, authenticate GitHub first:
-
-```bash
-gh auth login
-```
-
-or export `GH_TOKEN`.
+The SSH helper will not overwrite an existing key. Afterward, authenticate the
+GitHub CLI and run the printed command to add the public key to GitHub.

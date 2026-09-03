@@ -1,0 +1,21 @@
+# Minimal command-line setup
+brew "bat"
+brew "fzf"
+brew "gh"
+brew "git-lfs"
+brew "pixi"
+brew "tree"
+brew "uv"
+
+# Applications
+cask "bitwarden"
+cask "chatgpt"
+cask "claude"
+cask "claude-code"
+cask "codex"
+cask "font-fira-code"
+cask "google-chrome"
+cask "iterm2"
+cask "jetbrains-toolbox"
+cask "ollama-app"
+cask "rectangle"
